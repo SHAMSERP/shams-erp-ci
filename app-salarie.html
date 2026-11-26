@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0B1120">
+<link rel="manifest" href="manifest.json">
+<title>SHAMS Paie Mobile - Espace Salarie</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif;}
+body{background:#0B1120;color:#F8FAFC;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 14px;}
+.app-box{background:#111827;border:1px solid #1E293B;border-radius:18px;max-width:430px;width:100%;padding:24px;box-shadow:0 12px 30px rgba(0,0,0,.5);}
+.top{text-align:center;margin-bottom:20px;}
+.top img{width:64px;height:64px;border-radius:14px;margin-bottom:8px;}
+.top h1{color:#FBBF24;font-size:1.35rem;}
+.top p{color:#34D399;font-size:.82rem;font-weight:600;}
+label{display:block;font-size:.85rem;color:#CBD5E1;margin-bottom:4px;font-weight:600;}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0B1120;color:#fff;font-size:1rem;margin-bottom:14px;}
+.btn{width:100%;padding:13px;border-radius:10px;border:none;font-weight:700;font-size:1rem;cursor:pointer;margin-bottom:10px;}
+.btn-em{background:#10B981;color:#fff;}
+.btn-or{background:#FBBF24;color:#0B1120;}
+.item{background:#0B1120;border:1px solid #1E293B;border-radius:10px;padding:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;}
+</style>
+</head>
+<body>
+<div class="app-box">
+  <div class="top">
+    <img src="logo_shams_bleu.png" alt="Logo SHAMS">
+    <h1>SHAMS Paie Mobile</h1>
+    <p>Espace Personnel Salarie - Bulletins de Paie</p>
+  </div>
+
+  <div id="ecranLogin">
+    <label>Code Entreprise</label>
+    <input id="code_ent" placeholder="Ex: SHAMS-CI-01">
+    <label>Votre Numero CNPS</label>
+    <input id="num_cnps" placeholder="Ex: 190051488921">
+    <label>Mot de passe personnel</label>
+    <input id="mdp_sal" type="password" placeholder="Votre mot de passe">
+    <button class="btn btn-em" onclick="connexionSalarie()">Acceder a mes Bulletins</button>
+    <button class="btn btn-or" id="btnInstall" style="display:none;" onclick="installerApp()">Installer l'Application sur mon Telephone</button>
+  </div>
+
+  <div id="ecranBulletins" style="display:none;">
+    <h3 style="color:#FBBF24;margin-bottom:6px;" id="titreBienvenue"></h3>
+    <p style="color:#94A3B8;font-size:.85rem;margin-bottom:12px;">Cliquez sur un mois pour telecharger ou imprimer votre bulletin PDF :</p>
+    <div id="listePdf"></div>
+    <button class="btn" style="background:#334155;color:#fff;margin-top:16px;" onclick="deconnexion()">Se deconnecter</button>
+  </div>
+</div>
+
+<script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); deferredPrompt = e;
+  document.getElementById('btnInstall').style.display = 'block';
+});
+function installerApp(){
+  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt = null; }
+}
+function connexionSalarie(){
+  let ent = document.getElementById('code_ent').value.trim();
+  let cnps = document.getElementById('num_cnps').value.trim();
+  let mdp = document.getElementById('mdp_sal').value.trim();
+  if(!ent || !cnps || !mdp){ alert("Veuillez remplir tous les champs."); return; }
+  document.getElementById('ecranLogin').style.display = 'none';
+  document.getElementById('ecranBulletins').style.display = 'block';
+  document.getElementById('titreBienvenue').innerText = "Matricule CNPS : " + cnps;
+  document.getElementById('listePdf').innerHTML =
+    "<div class='item'><div><strong>Bulletin Nov. 2026</strong><br><small style='color:#34D399;'>Certifie QR Code</small></div><button class='btn btn-em' style='width:auto;padding:8px 14px;margin:0;' onclick='alert("Telechargement du bulletin PDF connecte au serveur de votre entreprise ("+ent+").")'>PDF</button></div>";
+}
+function deconnexion(){
+  document.getElementById('ecranBulletins').style.display = 'none';
+  document.getElementById('ecranLogin').style.display = 'block';
+}
+</script>
+</body>
+</html>

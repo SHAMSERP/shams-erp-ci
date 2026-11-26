@@ -1,0 +1,15 @@
+{
+  "name": "SHAMS Paie Mobile - Espace Salarie",
+  "short_name": "SHAMS Paie",
+  "start_url": "app-salarie.html",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "icons": [
+    {
+      "src": "logo_shams_bleu.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
