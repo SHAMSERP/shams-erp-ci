@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -45,6 +45,25 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;backgr
     <h3 style="color:#FBBF24;margin-bottom:6px;" id="titreBienvenue"></h3>
     <p style="color:#94A3B8;font-size:.85rem;margin-bottom:12px;">Cliquez sur un mois pour telecharger ou imprimer votre bulletin PDF :</p>
     <div id="listePdf"></div>
+        <div style="margin-top:20px; padding-top:16px; border-top:1px solid #334155;">
+      <span style="background:#FBBF24; color:#0B1120; font-weight:800; font-size:0.72rem; padding:3px 10px; border-radius:999px; display:inline-block; margin-bottom:8px;">⭐ OPTION PREMIUM RH</span>
+      <h4 style="color:#FBBF24; margin-bottom:6px; font-size:1rem;">Demander un Document Administratif</h4>
+      <p style="color:#94A3B8; font-size:0.82rem; margin-bottom:10px;">Commandez vos attestations officielles signees avec QR Code :</p>
+      
+      <select id="type_doc" style="width:100%; padding:11px; border-radius:10px; border:1px solid #334155; background:#0B1120; color:#fff; font-size:0.92rem; margin-bottom:10px;">
+        <option value="Attestation de Travail">Attestation de Travail</option>
+        <option value="Attestation de Conges Annuels">Attestation de Conges Annuels</option>
+        <option value="Attestation de Salaire (Banque)">Attestation de Salaire (Domiciliation / Credit)</option>
+        <option value="Certificat de Prise de Service">Certificat de Prise de Service</option>
+        <option value="Demande de Permission d'Absence">Demande de Permission d'Absence</option>
+      </select>
+
+      <input id="motif_doc" placeholder="Precision ou dates souhaitees (optionnel)" style="margin-bottom:10px; font-size:0.9rem;">
+      <button class="btn btn-or" onclick="envoyerDemandeDoc()">Envoyer ma Demande aux RH</button>
+
+      <div id="listeDemandes" style="margin-top:10px;"></div>
+    </div>
+
     <button class="btn" style="background:#334155;color:#fff;margin-top:16px;" onclick="deconnexion()">Se deconnecter</button>
   </div>
 </div>
@@ -68,6 +87,14 @@ function connexionSalarie(){
   document.getElementById('titreBienvenue').innerText = "Matricule CNPS : " + cnps;
   document.getElementById('listePdf').innerHTML =
     "<div class='item'><div><strong>Bulletin Nov. 2026</strong><br><small style='color:#34D399;'>Certifie QR Code</small></div><button class='btn btn-em' style='width:auto;padding:8px 14px;margin:0;' onclick='alert("Telechargement du bulletin PDF connecte au serveur de votre entreprise ("+ent+").")'>PDF</button></div>";
+}
+function envoyerDemandeDoc(){
+  let doc = document.getElementById('type_doc').value;
+  let motif = document.getElementById('motif_doc').value.trim();
+  let zone = document.getElementById('listeDemandes');
+  let detail = motif ? " (" + motif + ")" : "";
+  zone.innerHTML = "<div class='item'><div><strong>" + doc + "</strong>" + detail + "<br><small style='color:#FBBF24;'>Transmis aux RH • En attente signature QR Code</small></div><span style='color:#34D399;font-weight:700;font-size:0.8rem;'>Envoyé ✓</span></div>" + zone.innerHTML;
+  document.getElementById('motif_doc').value = "";
 }
 function deconnexion(){
   document.getElementById('ecranBulletins').style.display = 'none';
