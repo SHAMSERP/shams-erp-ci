@@ -77,6 +77,30 @@ window.addEventListener('beforeinstallprompt', (e) => {
 function installerApp(){
   if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt = null; }
 }
+function afficherCreationMdp(){
+  document.getElementById('ecranLogin').style.display = 'none';
+  document.getElementById('ecranCreationMdp').style.display = 'block';
+}
+function retourLogin(){
+  document.getElementById('ecranCreationMdp').style.display = 'none';
+  document.getElementById('ecranLogin').style.display = 'block';
+}
+function creerMotDePasse(){
+  let ent = document.getElementById('new_code_ent').value.trim();
+  let cnps = document.getElementById('new_num_cnps').value.trim();
+  let m1 = document.getElementById('new_mdp1').value.trim();
+  let m2 = document.getElementById('new_mdp2').value.trim();
+  if(!ent || !cnps || !m1 || !m2){ alert("Veuillez remplir tous les champs."); return; }
+  if(m1.length < 4){ alert("Le mot de passe doit contenir au moins 4 caracteres."); return; }
+  if(m1 !== m2){ alert("Les deux mots de passe ne correspondent pas."); return; }
+  localStorage.setItem("shams_sal_" + ent + "_" + cnps, m1);
+  alert("Compte active avec succes ! Votre mot de passe personnel a ete enregistre.");
+  document.getElementById('code_ent').value = ent;
+  document.getElementById('num_cnps').value = cnps;
+  document.getElementById('mdp_sal').value = m1;
+  document.getElementById('ecranCreationMdp').style.display = 'none';
+  connexionSalarie();
+}
 function connexionSalarie(){
   let ent = document.getElementById('code_ent').value.trim();
   let cnps = document.getElementById('num_cnps').value.trim();
@@ -103,3 +127,4 @@ function deconnexion(){
 </script>
 </body>
 </html>
+
