@@ -1,199 +1,134 @@
-﻿<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SHAMS ERP - La clarte et la justesse au coeur de votre gestion</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0B1120; color: #F8FAFC; line-height: 1.6; }
-  header { background: linear-gradient(135deg, #0B1120 0%, #111827 60%, #064E3B 100%); border-bottom: 1px solid #1E293B; padding: 20px 6%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
-  .logo-box { display: flex; align-items: center; gap: 14px; }
-  .logo-box img { height: 56px; border-radius: 10px; border: 2px solid #FBBF24; background: #0F172A; }
-  .logo-box h1 { font-size: 1.5rem; color: #FBBF24; letter-spacing: 1px; }
-  .logo-box span { font-size: 0.85rem; color: #34D399; font-weight: 600; display: block; }
-  .nav-btns { display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn { padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: 0.2s; }
-  .btn-gold { background: #FBBF24; color: #0B1120; }
-  .btn-green { background: #10B981; color: #FFFFFF; }
-  .hero { text-align: center; padding: 55px 6% 40px; background: radial-gradient(circle at top, rgba(251,191,36,0.12), transparent 65%); }
-  .badge { display: inline-block; background: rgba(16,185,129,0.15); border: 1px solid #10B981; color: #34D399; padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; margin-bottom: 14px; }
-  .hero h2 { font-size: 2.3rem; max-width: 850px; margin: 0 auto 14px; color: #FFFFFF; }
-  .hero h2 em { color: #FBBF24; font-style: normal; }
-  .hero p { color: #CBD5E1; max-width: 720px; margin: 0 auto 24px; font-size: 1.05rem; }
-  .section { padding: 40px 6%; max-width: 1200px; margin: auto; }
-  .sec-title { text-align: center; font-size: 1.7rem; color: #FBBF24; margin-bottom: 28px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
-  .card { background: #111827; border: 1px solid #1E293B; border-radius: 14px; padding: 26px; position: relative; transition: 0.25s; }
-  .card:hover { border-color: #FBBF24; transform: translateY(-4px); }
-  .card.pop { border: 2px solid #FBBF24; box-shadow: 0 0 25px rgba(251,191,36,0.15); }
-  .pop-tag { position: absolute; top: -12px; right: 18px; background: #FBBF24; color: #0B1120; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 12px; }
-  .card h3 { color: #F8FAFC; font-size: 1.15rem; margin-bottom: 8px; }
-  .price { font-size: 2rem; font-weight: 800; color: #10B981; margin: 8px 0; }
-  .sub-price { color: #FBBF24; font-weight: 700; font-size: 0.9rem; margin-bottom: 14px; }
-  .card ul { list-style: none; color: #CBD5E1; font-size: 0.92rem; }
-  .card ul li { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-  .card ul li::before { content: "- "; color: #10B981; font-weight: bold; }
-  .mob-box { background: linear-gradient(135deg, #111827, #064E3B); border: 1px solid #10B981; border-radius: 14px; padding: 28px; margin-top: 30px; }
-  footer { background: #070B14; border-top: 1px solid #1E293B; text-align: center; padding: 26px 6%; color: #94A3B8; font-size: 0.9rem; margin-top: 40px; }
-  footer strong { color: #FBBF24; }
-</style>
-</head>
-<body>
-<header>
-  <div class="logo-box">
-    <img src="logo_shams_bleu.png" alt="Logo SHAMS ERP">
-    <div>
-      <h1>SHAMS ERP</h1>
-      <span>La clarte et la justesse au coeur de votre gestion</span>
-    </div>
-  </div>
-  <div class="nav-btns">
-    <a class="btn btn-green" href="app-salarie.html">App Mobile Salarie</a>
-    <a class="btn btn-gold" href="javascript:void(0)" onclick="ouvrirWhatsApp('Bonjour SHAMS SOLUTION CI, je souhaite un essai gratuit de 15 jours')">Essai Gratuit 15 Jours</a>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="badge">100% CONFORME SYSCOHADA REVISE, DGI & CNPS COTE D'IVOIRE</div>
-  <h2>Eclairez chaque decision, <em>maitrisez toute votre entreprise</em></h2>
-  <p>10 Poles Metiers, 167 Onglets et 38 Secteurs d'activite : Paie CI intelligente, Comptabilite SYSCOHADA, Liasse DGI Auto, Bouclier Anti-Redressement & Copilote SHAMS IA.</p>
-</section>
-
-<section class="section">
-  <h2 class="sec-title">Tarifs Officiels Accessibles - Cote d'Ivoire</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>PACK 1 : TPE & COMMERCE</h3>
-      <div class="price">15 000 FCFA <span style="font-size:0.9rem;color:#94A3B8;">/ mois</span></div>
-      <div class="sub-price">Annuel : 150 000 F/an &bull; Definitif : 360 000 F</div>
-      <ul>
-        <li>1 poste / 1 a 3 utilisateurs</li>
-        <li>Paie CI (CNPS, ITS, RICF, CMU), RH & Contrats</li>
-        <li>Caisse POS, Wave, Orange Money & MTN MoMo</li>
-        <li>Stocks, Facturation & 1 Secteur Metier au choix</li>
-      </ul>
-      <details style="margin-top:14px; background:rgba(15,23,42,0.5); border:1px solid #334155; border-radius:10px; padding:10px; text-align:left;">
-        <summary style="cursor:pointer; font-weight:700; color:#FBBF24; font-size:0.88rem;">🔍 Voir le detail des 5 modules inclus</summary>
-        <div style="margin-top:10px; font-size:0.82rem; color:#E2E8F0; line-height:1.55;">
-          <p style="margin:6px 0;"><strong>1. 📊 Tableau de Bord :</strong> Suivi du chiffre d'affaires, caisse du jour et indicateurs cles.</p>
-          <p style="margin:6px 0;"><strong>2. 🧾 Ventes &amp; Caisse POS :</strong> Devis, factures, caisse tactile et encaissements Wave, Orange Money &amp; MTN MoMo.</p>
-          <p style="margin:6px 0;"><strong>3. 🛒 Achats &amp; Fournisseurs :</strong> Bons de commande, receptions et suivi des factures fournisseurs.</p>
-          <p style="margin:6px 0;"><strong>4. 📦 Stocks &amp; Inventaire :</strong> Entrees/sorties en temps reel, alertes de rupture et valorisation.</p>
-          <p style="margin:6px 0;"><strong>5. 💼 Paie CI &amp; RH :</strong> Calcul CNPS, ITS, RICF, CMU, contrats et bulletins PDF certifies QR Code.</p>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHAMS ERP v2027.1.0 - Logiciel de Gestion Integrale Cote d'Ivoire</title>
+  <style>
+    :root { --bg:#0B1120; --card:#1E293B; --gold:#FBBF24; --green:#10B981; --text:#F8FAFC; --muted:#94A3B8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; }
+    header { background:#0F172A; border-bottom:2px solid var(--gold); padding:18px 6%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-size:1.35rem; font-weight:800; color:var(--gold); }
+    .badge { background:rgba(251,191,36,.15); color:var(--gold); border:1px solid var(--gold); padding:4px 12px; border-radius:99px; font-size:.82rem; font-weight:700; }
+    .hero { text-align:center; padding:56px 6% 40px; background:radial-gradient(circle at top,#1E293B 0%,#0B1120 75%); }
+    .hero h1 { font-size:2.3rem; max-width:900px; margin:0 auto 14px; }
+    .hero h1 span { color:var(--gold); }
+    .hero p { color:var(--muted); max-width:760px; margin:0 auto 24px; font-size:1.05rem; }
+    .btn { padding:12px 24px; border-radius:8px; font-weight:700; text-decoration:none; display:inline-block; margin:4px; }
+    .btn-gold { background:var(--gold); color:#0B1120; }
+    .btn-green { background:var(--green); color:#fff; }
+    .section { padding:40px 6%; max-width:1240px; margin:0 auto; }
+    .section h2 { text-align:center; font-size:1.8rem; margin-bottom:8px; color:var(--gold); }
+    .section .sub { text-align:center; color:var(--muted); margin-bottom:32px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:22px; }
+    .pack { background:var(--card); border:1px solid #334155; border-radius:14px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; }
+    .pack.vip { border:2px solid var(--gold); box-shadow:0 0 28px rgba(251,191,36,.15); position:relative; }
+    .ribbon { position:absolute; top:-13px; right:18px; background:var(--gold); color:#0B1120; font-weight:800; font-size:.75rem; padding:3px 12px; border-radius:99px; }
+    .prices { background:#0F172A; padding:12px; border-radius:8px; margin:12px 0 16px; border-left:3px solid var(--gold); }
+    .prices div { font-size:.95rem; margin:3px 0; }
+    .prices strong { color:var(--gold); font-size:1.06rem; }
+    ul.feat { list-style:none; margin-bottom:20px; }
+    ul.feat li { padding:6px 0; border-bottom:1px solid rgba(148,163,184,.12); font-size:.91rem; color:#E2E8F0; }
+    .mobile-box { background:#0F172A; border:1px solid var(--green); border-radius:14px; padding:24px; margin-top:24px; }
+    footer { background:#060A14; text-align:center; padding:24px 6%; color:var(--muted); font-size:.9rem; border-top:1px solid #1E293B; margin-top:36px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">SHAMS ERP <span style="color:#fff">v2027.1.0</span></div>
+    <div class="badge">Edition Officielle Cote d'Ivoire - 173 Modules</div>
+  </header>
+
+  <section class="hero">
+    <h1>Le Progiciel Tout-en-Un Concu 100 % pour les <span>Entreprises & Cabinets en Cote d'Ivoire</span></h1>
+    <p>Paie CI (ITS, CNPS, CMU, FDFP), Facture Normalisee FNE DGI, Comptabilite SYSCOHADA Revise, Import Wave / Orange Money / MTN MoMo, Flash DG WhatsApp et Portail Mobile Salarie.</p>
+    <a class="btn btn-green" href="https://wa.me" target="_blank">Demander une Demo WhatsApp</a>
+    <a class="btn btn-gold" href="#tarifs">Voir les 3 Packs 2027</a>
+  </section>
+
+  <section class="section" id="tarifs">
+    <h2>Nos 3 Packs Officiels SHAMS ERP v2027.1.0</h2>
+    <p class="sub">Formules flexibles : Mensuel, Annuel (2 mois offerts) ou Licence Definitive a vie.</p>
+    <div class="grid-3">
+      <div class="pack">
+        <div>
+          <h3>PACK 1 - ESSENTIEL</h3>
+          <p style="color:var(--muted);font-size:.9rem;">PME, Boutiques & Commerces (1 Poste)</p>
+          <div class="prices">
+            <div>Mensuel : <strong>15 000 FCFA / mois</strong></div>
+            <div>Annuel : <strong>150 000 FCFA / an</strong></div>
+            <div>Definitif : <strong>360 000 FCFA</strong></div>
+          </div>
+          <ul class="feat">
+            <li>Tableau de Bord Pilotage</li>
+            <li>Paie CI Complete (ITS, CNPS, CMU, FDFP, QR Code)</li>
+            <li>Ressources Humaines (Contrats, Conges, Prets, Solde de Tout Compte)</li>
+            <li>Fiscalite & Portails CI (DGI, FNE, e-CNPS, DISA, Etat 301)</li>
+            <li>Ventes, Devis, Facturation FNE & Point de Vente</li>
+            <li>Caisse & Import Wave / Orange Money / MTN MoMo</li>
+          </ul>
         </div>
-      </details>
-      <a href="javascript:void(0)" onclick="ouvrirWhatsApp('Bonjour SHAMS SOLUTION CI, je souhaite un essai gratuit de 15 jours')" style="display:block; margin-top:16px; background:#25D366; color:#0F172A; font-weight:800; text-align:center; padding:12px; border-radius:10px; text-decoration:none; font-size:0.9rem;">
-        💬 Choisir le Pack 1 (WhatsApp)
-      </a>
-    </div>
-
-    <div class="card pop">
-      <div class="pop-tag">LE PLUS CHOISI</div>
-      <h3>PACK 2 : PME INTEGRALE</h3>
-      <div class="price">25 000 FCFA <span style="font-size:0.9rem;color:#94A3B8;">/ mois</span></div>
-      <div class="sub-price">Annuel : 250 000 F/an &bull; Definitif : 600 000 F</div>
-      <ul>
-        <li>Reseau 2 a 5 postes</li>
-        <li>Tous les 10 Poles Metiers (167 onglets)</li>
-        <li>Comptabilite SYSCOHADA & Liasse DGI Auto</li>
-        <li>Bouclier Anti-Redressement & Chat SHAMS IA</li>
-      </ul>
-      <details style="margin-top:14px; background:rgba(15,23,42,0.6); border:1px solid #FBBF24; border-radius:10px; padding:10px; text-align:left;">
-        <summary style="cursor:pointer; font-weight:700; color:#FBBF24; font-size:0.88rem;">🔍 Voir le detail des 9 modules inclus</summary>
-        <div style="margin-top:10px; font-size:0.82rem; color:#E2E8F0; line-height:1.55;">
-          <p style="margin:6px 0;"><strong>1. 📊 Tableau de Bord :</strong> Pilotage global CA, marges, charges et tresorerie en temps reel.</p>
-          <p style="margin:6px 0;"><strong>2. 🧾 Ventes, Devis &amp; Caisse POS :</strong> Facturation complete, POS rapide et Mobile Money (Wave, OM, MTN).</p>
-          <p style="margin:6px 0;"><strong>3. 🛒 Achats &amp; Fournisseurs :</strong> Commandes, receptions marchandises et suivi des dettes fournisseurs.</p>
-          <p style="margin:6px 0;"><strong>4. 📦 Stocks &amp; Multi-Depots :</strong> Valorisation CUMP/FIFO, inventaires, seuils d'alerte et transferts.</p>
-          <p style="margin:6px 0;"><strong>5. 💼 Paie CI, RH &amp; DISA :</strong> CNPS, ITS, RICF, CMU, FDFP, conges, STC, DISA &amp; Etat 301 annuel.</p>
-          <p style="margin:6px 0;"><strong>6. 📘 Comptabilite SYSCOHADA :</strong> Ecritures auto, Journaux, Grand Livre, Balance et Bilan.</p>
-          <p style="margin:6px 0;"><strong>7. 🏛️ Fiscalite &amp; Liasse DGI :</strong> Liasse fiscale Excel DGI auto, portails FNE/e-Impots et Bouclier Anti-Redressement.</p>
-          <p style="margin:6px 0;"><strong>8. 🏦 Tresorerie &amp; Banques :</strong> Multi-caisses, rapprochements bancaires et virements de masse.</p>
-          <p style="margin:6px 0;"><strong>9. 🤖 Copilote SHAMS IA &amp; Audit :</strong> Assistant IA, Simulateur Net/Brut, audit SHA-256 &amp; 38 secteurs metiers.</p>
+        <a class="btn btn-gold" style="text-align:center" href="https://wa.me" target="_blank">Commander le Pack 1</a>
+      </div>
+
+      <div class="pack">
+        <div>
+          <h3>PACK 2 - ENTREPRISE</h3>
+          <p style="color:var(--muted);font-size:.9rem;">PME Structurees (Jusqu'a 3 Postes Reseau)</p>
+          <div class="prices">
+            <div>Mensuel : <strong>25 000 FCFA / mois</strong></div>
+            <div>Annuel : <strong>250 000 FCFA / an</strong></div>
+            <div>Definitif : <strong>600 000 FCFA</strong></div>
+          </div>
+          <ul class="feat">
+            <li><strong>Tout le PACK 1 inclus +</strong></li>
+            <li>Comptabilite Generale SYSCOHADA Revise, Balance, Bilan & Liasse</li>
+            <li>Achats, Commandes, Stocks & Inventaire</li>
+            <li>Secretariat, Projets, Chantiers & Visites Techniques SICTA</li>
+            <li><strong>Flash DG WhatsApp Executif (Point 18h)</strong></li>
+            <li><strong>Relance Automatique Impayes WhatsApp & Alerte Peremption</strong></li>
+            <li>Reseau Local Multi-Postes (jusqu'a 3 postes)</li>
+          </ul>
         </div>
-      </details>
-      <a href="javascript:void(0)" onclick="ouvrirWhatsApp('Bonjour SHAMS SOLUTION CI, je souhaite un essai gratuit de 15 jours')" style="display:block; margin-top:16px; background:#FBBF24; color:#0F172A; font-weight:800; text-align:center; padding:12px; border-radius:10px; text-decoration:none; font-size:0.9rem; box-shadow:0 4px 12px rgba(251,191,36,0.35);">
-        ⭐ Choisir le Pack 2 (WhatsApp)
-      </a>
-    </div>
-
-    <div class="card">
-      <h3>PACK 3 : CABINET & GROUPE</h3>
-      <div class="price">45 000 FCFA <span style="font-size:0.9rem;color:#94A3B8;">/ mois</span></div>
-      <div class="sub-price">Annuel : 450 000 F/an &bull; Definitif : 950 000 F</div>
-      <ul>
-        <li>Multi-Societes & Postes Illimites</li>
-        <li>Gestion illimitee de dossiers clients</li>
-        <li>Export Audit Excel multi-tables & Support VIP</li>
-      </ul>
-      <details style="margin-top:14px; background:rgba(15,23,42,0.5); border:1px solid #334155; border-radius:10px; padding:10px; text-align:left;">
-        <summary style="cursor:pointer; font-weight:700; color:#FBBF24; font-size:0.88rem;">🔍 Voir les 9 modules + Pack Cabinet</summary>
-        <div style="margin-top:10px; font-size:0.82rem; color:#E2E8F0; line-height:1.55;">
-          <p style="margin:6px 0;"><strong>✅ Integralite des 9 Modules PME :</strong> Tableau de Bord, Ventes/POS, Achats, Stocks, Paie CI/DISA/Etat 301, Compta SYSCOHADA, Liasse DGI, Tresorerie &amp; SHAMS IA.</p>
-          <p style="margin:6px 0;"><strong>🏢 Multi-Societes &amp; Dossiers Illimites :</strong> Bascule instantanee entre tous vos clients ou filiales.</p>
-          <p style="margin:6px 0;"><strong>💻 Postes &amp; Utilisateurs Illimites :</strong> Travail collaboratif securise avec gestion fine des droits.</p>
-          <p style="margin:6px 0;"><strong>📑 Export Audit Excel &amp; Portails CI :</strong> Exports multi-tables pour revisions comptables, FNE, e-Impots &amp; e-CNPS.</p>
-          <p style="margin:6px 0;"><strong>⭐ Assistance VIP Prioritaire :</strong> Accompagnement dedie pour votre cabinet ou groupe.</p>
+        <a class="btn btn-gold" style="text-align:center" href="https://wa.me" target="_blank">Commander le Pack 2</a>
+      </div>
+
+      <div class="pack vip">
+        <div class="ribbon">HAUTE DIRECTION & CABINETS</div>
+        <div>
+          <h3>PACK 3 - GROUPE / CABINET</h3>
+          <p style="color:var(--muted);font-size:.9rem;">Groupes, Entreprises Multi-Agences & Cabinets (Illimite)</p>
+          <div class="prices">
+            <div>Mensuel : <strong>45 000 FCFA / mois</strong></div>
+            <div>Annuel : <strong>450 000 FCFA / an</strong></div>
+            <div>Definitif : <strong>950 000 FCFA</strong></div>
+          </div>
+          <ul class="feat">
+            <li><strong>Tout le PACK 2 inclus + Suite Hypersonic PDG :</strong></li>
+            <li><strong>Virement de Masse Salaires (Banque & Wave Bulk en 1 clic)</strong></li>
+            <li><strong>Pointage Horodateur Presence & Calcul Anti-Retard</strong></li>
+            <li><strong>Rentabilite Reelle par Agence, Boutique ou Chantier</strong></li>
+            <li><strong>Simulateur Strategique d'Optimisation Fiscale & Sociale 2027</strong></li>
+            <li><strong>Mouchard Anti-Fraude & Alerte WhatsApp PDG</strong></li>
+            <li><strong>Consolidation Multi-Societes & Dossier Credit Bancaire PDF</strong></li>
+            <li>Postes Utilisateurs & Dossiers Societes Illimites</li>
+          </ul>
         </div>
-      </details>
-      <a href="javascript:void(0)" onclick="ouvrirWhatsApp('Bonjour SHAMS SOLUTION CI, je souhaite un essai gratuit de 15 jours')" style="display:block; margin-top:16px; background:#25D366; color:#0F172A; font-weight:800; text-align:center; padding:12px; border-radius:10px; text-decoration:none; font-size:0.9rem;">
-        💬 Choisir le Pack 3 (WhatsApp)
-      </a>
-    </div>
-  </div>
-
-    <div style="background:rgba(15,23,42,0.65); border:1px solid #334155; border-radius:12px; padding:16px 20px; margin:20px 0 28px 0; color:#E2E8F0; font-size:0.88rem; line-height:1.6;">
-    <strong style="color:#FBBF24;">🛡️ Politique Licence Definitive &amp; Maintenance Annuelle :</strong><br>
-    &bull; <strong>Licence Definitive (360 000 F / 600 000 F / 950 000 F) :</strong> Droit d'utilisation illimite a vie, incluant <strong>12 mois d'assistance VIP et de mises a jour reglementaires</strong> (Loi de Finances DGI, baremes CNPS/ITS, SYSCOHADA &amp; SHAMS IA) offerts la 1ere annee.<br>
-    &bull; <strong>Maintenance &amp; Mises a jour (optionnelle des la 2e annee) :</strong> <strong>55 000 F/an</strong> (Pack 1 TPE) &bull; <strong>90 000 F/an</strong> (Pack 2 PME) &bull; <strong>150 000 F/an</strong> (Pack 3 Cabinet &amp; Groupe).<br>&bull; <strong>Installation &amp; Parametrage initial :</strong> <strong>OFFERTS</strong> sur tous les Packs (formation sur site disponible sur demande).
-  </div>
+        <a class="btn btn-green" style="text-align:center" href="https://wa.me" target="_blank">Commander le Pack 3</a>
+      </div>
+    </div>
 
-  <div class="mob-box">
-    <h3 style="color:#FBBF24;margin-bottom:10px;">OPTION FACULTATIVE : SHAMS PAIE MOBILE (Smartphones Salaries)</h3>
-    <p style="color:#E2E8F0;margin-bottom:12px;">Permettez a vos salaries de consulter et telecharger leurs bulletins PDF certifies QR Code directement sur telephone avec leur Numero CNPS :</p>
-    <div class="grid">
-      <div class="card"><h3>1 a 10 salaries</h3><div class="price" style="font-size:1.5rem;">3 000 F / mois</div><div class="sub-price">ou 30 000 FCFA / an</div></div>
-      <div class="card"><h3>10 a 20 salaries</h3><div class="price" style="font-size:1.5rem;">5 500 F / mois</div><div class="sub-price">ou 60 000 FCFA / an</div></div>
-      <div class="card"><h3>Plus de 20 salaries</h3><div class="price" style="font-size:1.5rem;">7 000 F / mois</div><div class="sub-price">ou 77 000 FCFA / an</div></div>
-      <div class="card" style="border: 2px solid #FBBF24; position: relative;">
-        <div style="background:#FBBF24; color:#0F172A; font-weight:800; font-size:0.75rem; padding:2px 10px; border-radius:999px; display:inline-block; margin-bottom:6px;">OPTION PREMIUM</div>
-        <h3>Bulletins + Documents RH</h3>
-        <div class="price" style="font-size:1.5rem; color:#FBBF24;">10 000 F / mois</div>
-        <div class="sub-price">ou 100 000 FCFA / an</div>
-        <p style="font-size:0.85rem; margin-top:8px; line-height:1.4;">Bulletins PDF QR Code + Demandes en ligne (Attestations travail, conges, salaire &amp; permissions)</p>
-        <a href="javascript:void(0)" onclick="ouvrirWhatsApp('Bonjour SHAMS SOLUTION CI, je souhaite un essai gratuit de 15 jours')" style="display:inline-block; margin-top:10px; background:#FBBF24; color:#0F172A; font-weight:800; padding:8px 14px; border-radius:8px; text-decoration:none; font-size:0.82rem;">
-          Activer l'Option Premium →
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <strong>SHAMS SOLUTION COTE D'IVOIRE</strong> &bull; Tel / WhatsApp : <strong>+225 07 07 22 91 01</strong> &bull; Email : <strong>contact.shams.erp@gmail.com</strong>
-</footer>
-<script>
-function ouvrirWhatsApp(msg) {
-  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  var url = isMobile ? "whatsapp://send?phone=2250707229101&text=" + encodeURIComponent(msg) : "=" + encodeURIComponent(msg);
-  window.location.href = url;
-}
-</script>
-</body>
-</html>
+    <div class="mobile-box">
+      <h3 style="color:var(--green);margin-bottom:8px;">Option Complementaire : SHAMS Paie Mobile (Portail Salarie Smartphone)</h3>
+      <p style="color:#E2E8F0;font-size:.95rem;margin-bottom:10px;">Vos salaries recoivent une notification WhatsApp et telechargent leurs bulletins certifies QR Code directement sur leur telephone.</p>
+      <p style="color:var(--gold);font-weight:700;">1 a 10 salaries : 3 000 F/mois (30 000 F/an) | 11 a 20 salaries : 5 500 F/mois (60 000 F/an) | +20 salaries : 7 000 F/mois (77 000 F/an) | Option PREMIUM RH : 10 000 F/mois (100 000 F/an)</p>
+    </div>
+  </section>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  <footer>
+    <strong>SHAMS SOLUTION COTE D'IVOIRE</strong> - Abidjan, Cote d'Ivoire<br/>
+    Tel / WhatsApp : +225 07 07 22 91 01 - Copyright 2027 Tous droits reserves.
+  </footer>
+</body>
+</html>
