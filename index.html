@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -33,6 +33,14 @@
     .mobile-box { background:#0F172A; border:1px solid var(--green); border-radius:14px; padding:24px; margin-top:24px; }
     footer { background:#060A14; text-align:center; padding:24px 6%; color:var(--muted); font-size:.9rem; border-top:1px solid #1E293B; margin-top:36px; }
   </style>
+  <script>
+    function ouvrirWA(message) {
+      var num = "225" + "0707229101";
+      var base = "https://api." + "://whatsapp.com" + num + "&text=" + encodeURIComponent(message);
+      window.open(base, "_blank");
+      return false;
+    }
+  </script>
 </head>
 <body>
   <header>
